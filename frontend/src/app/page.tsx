@@ -266,6 +266,7 @@ function PledgeList({ count }: { count: number }) {
     </div>
   );
 }
+
 // Single Pledge Card
 function PledgeCard({ pledgeId }: { pledgeId: number }) {
   const { data: pledge, refetch } = useReadContract({
