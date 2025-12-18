@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #FDF6E3;
+  --brown: #5C4033;
+  --brown-light: #8B7355;
+  --gold: #DAA520;
+  --seal-red: #8B0000;
+  --parchment: #F5E6D3;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--brown);
+  min-height: 100vh;
+}
+
+/* Paper texture effect */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-blend-mode: overlay;
+}
+
+/* Fancy border for pledge cards */
+.pledge-border {
+  border: 2px solid var(--brown);
+  box-shadow: 
+    inset 0 0 0 1px var(--cream),
+    inset 0 0 0 3px var(--brown-light),
+    0 4px 6px -1px rgba(92, 64, 51, 0.1);
+}
+
+/* Wax seal effect */
+.wax-seal {
+  background: radial-gradient(circle at 30% 30%, #B22222, #8B0000);
+  box-shadow: 
+    2px 2px 4px rgba(0,0,0,0.3),
+    inset -1px -1px 2px rgba(0,0,0,0.2),
+    inset 1px 1px 2px rgba(255,255,255,0.1);
+}
+
+/* Button styles */
+.btn-primary {
+  @apply px-6 py-2 bg-[#5C4033] text-[#FDF6E3] rounded hover:bg-[#8B7355] transition-colors;
+}
+
+.btn-secondary {
+  @apply px-6 py-2 border-2 border-[#5C4033] text-[#5C4033] rounded hover:bg-[#5C4033] hover:text-[#FDF6E3] transition-colors;
+}
+
+/* Input styles */
+.input-field {
+  @apply w-full px-4 py-2 bg-[#FDF6E3] border-2 border-[#8B7355] rounded focus:outline-none focus:border-[#5C4033] transition-colors;
+}
