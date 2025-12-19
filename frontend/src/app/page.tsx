@@ -6,6 +6,7 @@ import { parseEther, formatEther } from 'viem';
 import { useState, useEffect } from 'react';
 import { CHAINPLEDGE_ADDRESS, CHAINPLEDGE_ABI } from '@/lib/contract';
 import { PledgeActions } from '@/components/PledgeActions';
+import Link from 'next/link';
 
 // Pledge status enum matching contract
 const PledgeStatus = ['Active', 'Completed', 'Failed', 'Claimed'] as const;
@@ -84,7 +85,15 @@ export default function Home() {
             </div>
             <h1 className="text-2xl font-bold tracking-wide">ChainPledge</h1>
           </div>
-          <ConnectKitButton />
+          <div className="flex items-center space-x-4">
+            <Link href="/" className="text-[#5C4033] font-semibold">
+              Home
+            </Link>
+            <Link href="/my-pledges" className="text-[#8B7355] hover:text-[#5C4033]">
+              My Pledges
+            </Link>
+            <ConnectKitButton />
+          </div>
         </div>
       </header>
 
